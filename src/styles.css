@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* ==== Tokens de diseño ====
+   Paleta basada en el color de marca de Comfama (#db0061).
+   Las clases de Tailwind usan estos nombres: bg-marca, text-tenue, border-borde, etc. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-marca: #db0061;
+  --color-marca-oscuro: #a8004a;
+  --color-marca-suave: #fde8f0;
+  --color-marca-claro: #f5a6c6;
+
+  --color-tinta: #1c1b1f;
+  --color-texto: #4a4a55;
+  --color-tenue: #6b6b76;
+  --color-fondo: #f7f6f4;
+  --color-superficie: #ffffff;
+  --color-borde: #e5e3df;
+  --color-neutro: #c9c5bf;
+
+  --color-exito: #15803d;
+  --color-alerta: #b45309;
+  --color-error: #b91c1c;
+}
+/* ==== Fin tokens ==== */
+
+/* ==== Base global ==== */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  dialog::backdrop {
+    background: rgb(28 27 31 / 0.45);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+/* ==== Fin base ==== */
