@@ -5,6 +5,8 @@
    Las clases de Tailwind usan estos nombres: bg-marca, text-tenue, border-borde, etc. */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* shortcut: Nunito sustituye a HelveticaRounded-Bold (con licencia); cambiar si Comfama entrega la fuente web */
+  --font-titulo: "Nunito", "Inter", ui-sans-serif, sans-serif;
 
   --color-marca: #db0061;
   --color-marca-oscuro: #a8004a;
@@ -24,6 +26,12 @@
   --color-error: #b91c1c;
 }
 /* ==== Fin tokens ==== */
+
+@utility font-titulo {
+  font-family: var(--font-titulo);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
 
 /* ==== Base global ==== */
 @layer base {
@@ -45,3 +53,38 @@
   }
 }
 /* ==== Fin base ==== */
+
+/* ==== Estilo tarjetas (inspirado en Positivus) ====
+   Fuera de @layer a propósito: así gana sobre las utilidades de Tailwind (border-borde, hover:shadow-lg).
+   Toda tarjeta blanca con borde dentro del contenido principal recibe borde negro completo,
+   esquinas amplias y sombra recta hacia abajo. Todas iguales: ninguna se destaca sobre las demás. */
+main :is(.rounded-xl, .rounded-2xl).border.border-borde.bg-superficie:not(input, select, textarea) {
+  border: 1.5px solid var(--color-tinta);
+  border-radius: 1.75rem;
+  box-shadow: 0 5px 0 var(--color-tinta);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+main :is(.rounded-xl, .rounded-2xl).border.border-borde.bg-superficie:not(input, select, textarea):is(a, button):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--color-tinta);
+  border-color: var(--color-tinta);
+}
+main :is(.rounded-xl, .rounded-2xl).border.border-borde.bg-superficie:not(input, select, textarea) :is(h2, h3):first-of-type {
+  width: fit-content;
+  padding: 0 0.35em;
+  border-radius: 0.4rem;
+  background: var(--color-marca-suave);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+main :is(input, select, textarea).border-borde {
+  border-color: var(--color-tinta);
+}
+
+/* Franja superior de color (p. ej. el ícono de la disciplina en el catálogo): rosado muy claro con línea negra debajo */
+main :is(.rounded-xl, .rounded-2xl).border.border-borde.bg-superficie:not(input, select, textarea) > .bg-marca-suave:first-child {
+  background: #fdf0f5;
+  border-bottom: 1.5px solid var(--color-tinta);
+}
+/* ==== Fin estilo tarjetas ==== */

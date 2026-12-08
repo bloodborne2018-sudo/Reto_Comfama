@@ -9,6 +9,8 @@ const TRAZOS = {
   grafica: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
   calculadora: '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
   flechaDerecha: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  pausa: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  reproducir: '<polygon points="6 3 20 12 6 21 6 3"/>',
   flechaIzquierda: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
   ayuda: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
   cerrar: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
